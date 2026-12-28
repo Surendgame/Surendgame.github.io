@@ -1,0 +1,148 @@
+/* Tema: Biru Neon */
+html {
+    background-color: #06112b;
+    color: #eaf6ff;
+    text-align: center;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06112b;
+    background-image: url("background.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    color: #eaf6ff;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 28px;
+    box-sizing: border-box;
+}
+
+.logo {
+    display: block;
+    width: 100px;
+    height: auto;
+    margin: 0 auto 12px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    object-fit: contain;
+    filter: drop-shadow(0 0 16px rgba(61, 220, 255, 0.6));
+}
+
+h1 {
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    font-size: 35px;
+    color: #eaf6ff;
+    margin: 8px 0;
+    text-shadow: 0 0 14px rgba(61, 220, 255, 0.7);
+}
+
+a {
+    text-decoration: none;
+}
+
+hr {
+    width: 92%;
+    margin: 20px auto;
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #3ddcff, #ff5fb7, transparent);
+}
+
+/* !important menimpa margin inline di HTML */
+#msgs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 720px;
+    margin: 0 !important;
+    padding: 44px 24px;
+    box-sizing: border-box;
+    font-size: 30px;
+    z-index: 2;
+    background: rgba(6, 17, 43, 0.75);
+    border: 2px solid #3ddcff;
+    border-radius: 18px;
+    box-shadow: 0 0 28px rgba(61, 220, 255, 0.35), inset 0 0 28px rgba(61, 220, 255, 0.12);
+}
+
+/* garis berdenyut di bawah pesan */
+#msgs::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    width: 40%;
+    bottom: 18px;
+    height: 4px;
+    border-radius: 2px;
+    background: #ff5fb7;
+    pointer-events: none;
+    -webkit-animation: denyut 1.6s ease-in-out infinite;
+    animation: denyut 1.6s ease-in-out infinite;
+}
+
+@-webkit-keyframes denyut {
+    50% { opacity: 0.25; }
+}
+
+@keyframes denyut {
+    50% { opacity: 0.25; }
+}
+
+.credits {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 0;
+    font-size: 20px;
+}
+
+.credits a {
+    color: #3ddcff;
+    margin: 0 10px;
+}
+
+.credits a:hover,
+.credits a:focus {
+    color: #ff5fb7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #msgs::after {
+        -webkit-animation: none;
+        animation: none;
+    }
+}
+
+@media (orientation: portrait) {
+    body {
+        background-size: cover;
+    }
+}
